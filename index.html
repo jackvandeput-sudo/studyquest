@@ -808,6 +808,302 @@ const WLEVELS=[
 const WCARDS=[['Gen','Drager van informatie voor één welbepaalde erfelijke eigenschap'],['Chromatide','Eén van de twee helften van een verdubbeld chromosoom'],['Centromeer','Plaats waar de korte en de lange arm van een chromosoom verbonden zijn'],['DNA','Desoxyribonucleïnezuur: dubbele helix met de basen A, T, C, G'],['Karyogram','Beeld van alle chromosomen, gerangschikt per paar'],['Genotype','Het erfelijk materiaal dat je meedraagt in je DNA'],['Fenotype','Uiterlijke verschijning = genotype + milieu'],['Homologe chromosomen','Twee gelijkvormige chromosomen van een paar (moeder + vader)'],['Diploïd / haploïd','2n = 46 (lichaamscel) / n = 23 (zaadcel, eicel)'],['Mitose','2 identieke dochtercellen (2n): groei en herstel'],['Meiose','4 dochtercellen (n): geslachtscellen, chromosomen gehalveerd'],['Allel','Een van de vormen waarin een gen kan voorkomen'],['Homozygoot / heterozygoot','Twee dezelfde allelen (RR, rr) / twee verschillende (Rr)'],['Uniformiteitswet','Raszuivere ouders → alle F1 onderling identiek'],['Splitsingswet','F2 splitst in vaste verhouding: 3 : 1 of 1 : 2 : 1'],['Intermediair','Mengvorm (roze nachtschone, grijze kip)'],['Codominant','Beide allelen naast elkaar (bonte koe, gespikkelde kip)'],['Mutatie','Wijziging in de erfelijke eigenschappen van DNA of RNA'],['Sikkelcelanemie','Recessieve bloedziekte: hemoglobine veranderd → zuurstoftekort'],['Genetische modificatie','Veranderingen in DNA aanbrengen (recombinant-DNA), bv. gouden rijst'],['Bloedgroepen','3 multipele allelen: A en B codominant, o recessief'],['X-gebonden recessief','Fout gen op X: mannen ziek met één fout X, vrouwen draagster'],['SDG','Sustainable Development Goals: 17 doelen van de VN'],['5 P’s','Planet, People, Prosperity, Peace, Partnership'],['Lineair / circulair','Take, make, dispose / make, use, recycle'],['Cradle to cradle','Onschadelijke grondstoffen, demonteerbaar, hernieuwbare energie, lokaal water'],['Thermoplast','Geen dwarsverbindingen: smelt, krasbaar, recycleerbaar'],['Thermoharder','Veel dwarsverbindingen: smelt niet, niet recycleerbaar'],['Elastomeer','Weinig dwarsverbindingen: veert terug naar zijn vorm'],['PMD','Plastic verpakkingen, Metaalverpakkingen, Drankkartons'],['Up- / downcycling','Product van hogere / lagere waarde'],['Biobased / biodegradeerbaar','Gemaakt van biologisch materiaal / biologisch afbreekbaar']];
 const HANDP='<g transform="rotate(-8 60 64)"><rect x="40" y="56" width="44" height="46" rx="16"/><rect x="40" y="22" width="11" height="44" rx="5.5"/><rect x="52" y="14" width="11" height="50" rx="5.5"/><rect x="64" y="18" width="11" height="48" rx="5.5"/><rect x="76" y="30" width="10" height="38" rx="5"/><rect x="22" y="58" width="11" height="34" rx="5.5" transform="rotate(-42 28 75)"/></g>';
 function handSvg(cls){return `<svg class="${cls} panpic" viewBox="0 0 120 120" aria-label="D’Anvers"><rect width="120" height="120" fill="#fbe9d0"/><circle cx="60" cy="62" r="50" fill="#f6d9b0"/><g fill="#9a5a1c" stroke="#9a5a1c" stroke-width="7" stroke-linejoin="round">${HANDP}</g><g fill="#e3a24c">${HANDP}</g><g fill="#f2bf6f" opacity=".55" transform="translate(-2 -2)">${HANDP}</g><g transform="rotate(-8 60 64)"><path d="M43 30v8M55 22v8M67 26v8M80 37v7" stroke="#b8732a" stroke-width="2" stroke-linecap="round"/><ellipse cx="62" cy="88" rx="9" ry="5" fill="#f7e3b5" stroke="#c9924a" stroke-width="1.5"/><circle cx="53" cy="70" r="3.2" fill="#3a2410"/><circle cx="71" cy="70" r="3.2" fill="#3a2410"/><circle cx="54" cy="69" r="1" fill="#fff"/><circle cx="72" cy="69" r="1" fill="#fff"/><path d="M54 78q8 6 16 0" fill="none" stroke="#3a2410" stroke-width="2.6" stroke-linecap="round"/><circle cx="47" cy="77" r="3.5" fill="#ff8fa3" opacity=".45"/><circle cx="77" cy="77" r="3.5" fill="#ff8fa3" opacity=".45"/></g><g fill="#fff" opacity=".9"><circle cx="46" cy="92" r="1.2"/><circle cx="74" cy="96" r="1"/><circle cx="66" cy="60" r="1"/><circle cx="50" cy="58" r="1"/></g></svg>`}
+/* ===== VAK WISKUNDE ===== */
+Object.assign(ICON,{
+graph:'<path d="M10 76h70M14 80V8" stroke="#0f5a57" stroke-width="4" stroke-linecap="round"/><path d="M16 66c10-30 18-40 26-20s16 22 30-30" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="46" r="5" fill="#f2b632"/>',
+lim:'<path d="M10 76h70M14 80V8" stroke="#0f5a57" stroke-width="4" stroke-linecap="round"/><path d="M58 10v66" stroke="#9fb3af" stroke-width="3" stroke-dasharray="5 5"/><path d="M18 60c16-2 30-10 36-48" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><path d="M64 14c4 30 8 40 18 46" fill="none" stroke="#2bb3a3" stroke-width="5" stroke-linecap="round"/>',
+tangent:'<path d="M10 76h70M14 80V8" stroke="#0f5a57" stroke-width="4" stroke-linecap="round"/><path d="M18 70c14-4 24-20 30-40s16-22 30-24" fill="none" stroke="#2bb3a3" stroke-width="5" stroke-linecap="round"/><path d="M20 62L76 18" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="40" r="5" fill="#f2b632"/>',
+deriv:'<rect x="8" y="14" width="70" height="58" rx="12" fill="#0f5a57"/><text x="43" y="54" font-size="30" font-weight="800" text-anchor="middle" fill="#e9fff9" font-family="Georgia,serif" font-style="italic">f′(x)</text>',
+curve:'<path d="M10 76h70M14 80V8" stroke="#0f5a57" stroke-width="4" stroke-linecap="round"/><path d="M16 70c8-40 16-50 24-30s18 34 38-30" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="38" r="5" fill="#2bb3a3"/><circle cx="54" cy="58" r="5" fill="#2bb3a3"/><circle cx="40" cy="40" r="5" fill="#f2b632"/>',
+logx:'<rect x="8" y="14" width="70" height="58" rx="12" fill="#2bb3a3"/><text x="40" y="52" font-size="26" font-weight="800" text-anchor="middle" fill="#fff" font-family="Georgia,serif">log</text><text x="62" y="60" font-size="14" font-weight="800" fill="#fff">a</text>',
+lnx:'<rect x="8" y="14" width="70" height="58" rx="12" fill="#f2b632"/><text x="43" y="54" font-size="30" font-weight="800" text-anchor="middle" fill="#7a5208" font-family="Georgia,serif" font-style="italic">ln e</text>'});
+function calcSvg(cls){return `<svg class="${cls} panpic" viewBox="0 0 120 120" aria-label="Thijssen"><rect width="120" height="120" fill="#dff1ee"/><rect x="26" y="14" width="68" height="94" rx="12" fill="#0f5a57"/><rect x="34" y="22" width="52" height="30" rx="5" fill="#c9f0dc"/><g fill="#0f5a57"><rect x="44" y="30" width="9" height="8" rx="2"/><rect x="67" y="30" width="9" height="8" rx="2"/></g><g fill="none" stroke="#0f5a57" stroke-width="2"><rect x="41" y="27" width="15" height="13" rx="4"/><rect x="64" y="27" width="15" height="13" rx="4"/><path d="M56 33h8"/></g><path d="M50 45q10 5 20 0" fill="none" stroke="#0f5a57" stroke-width="2.4" stroke-linecap="round"/><g fill="#e9fff9">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${36+c*17}" y="${58+r*12}" width="13" height="9" rx="2.5"/>`).join('')).join('')}</g><rect x="87" y="58" width="0" height="0"/><text x="60" y="68" font-size="7" font-weight="800" text-anchor="middle" fill="#0f5a57">f′</text><text x="77" y="92" font-size="7" font-weight="800" text-anchor="middle" fill="#ff6b4a">=</text></svg>`}
+const MLEVELS=[
+{id:'m1',icon:'lim',t:'Limieten aflezen',s:'Toets 2 · aflezen en tekenen',qs:[
+['Wanneer bestaat de limiet van f in x = a?',['Als de linker- en rechterlimiet in a bestaan en gelijk zijn','Als f(a) bestaat, ook als links en rechts verschillen','Als de grafiek in a een vol bolletje heeft','Als de linkerlimiet groter is dan de rechterlimiet'],'Links = rechts ⇒ de limiet bestaat.','gelijk|zelfde'],
+['De linkerlimiet in x = 2 is 1, de rechterlimiet is 4. Wat is de limiet in 2?',['Bestaat niet','1','4','2,5'],'Links en rechts verschillen: er is een sprong.','bestaat niet|/'],
+['In x = 3 staat een open bolletje op hoogte 2 en een vol bolletje op hoogte 5. Wat is de limiet in 3?',['2','5','Bestaat niet','3'],'De limiet volgt de grafiek naar het open bolletje. Het volle bolletje is de functiewaarde.','2','S'],
+['In x = 3 staat een open bolletje op hoogte 2 en een vol bolletje op hoogte 5. Wat is f(3)?',['5','2','Bestaat niet','3'],'Het volle bolletje is de functiewaarde.','5'],
+['In x = 4 heeft de grafiek een gat (4 ∉ dom f). Van links en rechts nadert de grafiek naar −1. Wat is f(4)?',['Bestaat niet','−1','0','4'],'Geen bolletje = geen functiewaarde. De limiet is wel −1.','bestaat niet|/','S'],
+['In x = 4 heeft de grafiek een gat. Van links en rechts nadert de grafiek naar −1. Wat is de limiet in 4?',['−1','Bestaat niet','4','0'],'Een limiet kan bestaan zonder functiewaarde.','-1'],
+['De grafiek schiet links van x = −2 naar boven en rechts ervan naar beneden. Wat is x = −2?',['Een verticale asymptoot','Een horizontale asymptoot','Een nulwaarde','Een buigpunt'],'Een oneindige limiet in een punt geeft een verticale asymptoot.','verticale|vertical'],
+['Hoe noteer je dat de grafiek rechts steeds dichter bij y = 3 komt?',['lim f(x) voor x → +∞ is 3','lim f(x) voor x → 3 is +∞','f(+∞) = 3','lim f(x) voor x → 3 is 3'],'Een eindige limiet in +∞ geeft een horizontale asymptoot y = 3.','','',1],
+['"f(x) wordt willekeurig klein als x voldoende dicht bij 0 komt, maar groter dan 0." Welke limiet?',['De rechterlimiet in 0 is −∞','De linkerlimiet in 0 is −∞','De rechterlimiet in 0 is +∞','De limiet in −∞ is 0'],'Willekeurig klein = −∞, groter dan 0 = rechts.','rechter|rechts|groter;-∞|min oneindig','S'],
+['"f(x) wordt willekeurig groot als x voldoende dicht bij 3 komt, maar kleiner dan 3." Welke limiet?',['De linkerlimiet in 3 is +∞','De rechterlimiet in 3 is +∞','De linkerlimiet in 3 is −∞','De limiet in +∞ is 3'],'Willekeurig groot = +∞, kleiner dan 3 = links.','linker|links|kleiner;+∞|plus oneindig'],
+['"f(x) komt zo dicht als je wil bij 2 als x voldoende groot is." Welke limiet?',['lim f(x) voor x → +∞ is 2','lim f(x) voor x → 2 is +∞','lim f(x) voor x → 2 is 2','lim f(x) voor x → −∞ is 2'],'x voldoende groot = x → +∞.','','',1],
+['Wat vul je in de limiettabel in bij "linkerlimiet" voor het punt −∞?',['Niets: in ±∞ vul je enkel "de limiet" in','−∞','0','De functiewaarde in −∞'],'Links van −∞ kan je niet komen.','','S',1],
+['Een tekentabel geeft − 0 + 0 − met nulwaarden −4 en 1. Waar ligt de grafiek boven de x-as?',['Tussen −4 en 1','Links van −4','Rechts van 1','Nergens'],'+ = boven de x-as.','tussen'],
+['lim f(x) voor x → −1 is links +∞ en rechts ook +∞. Wat is lim f(x) voor x → −1?',['+∞','Bestaat niet','−∞','0'],'Links en rechts zijn gelijk, dus de limiet is +∞.','+∞|plus oneindig','S'],
+['f bereikt een relatief maximum in (5, 3). Wat weet je zeker?',['f(5) = 3 en f gaat daar van stijgen naar dalen','f(3) = 5','f(5) = 0','f is overal kleiner dan of gelijk aan 3'],'Relatief = lokaal: elders kan f groter zijn.','','S',1],
+['Hoe teken je een eindige limiet in x = a als a niet tot het domein behoort?',['Met een open bolletje op die hoogte','Met een vol bolletje op die hoogte','Met een verticale asymptoot','Je tekent er niets'],'Open bolletje = geen functiewaarde.','open'],
+['dom f = ℝ \\ {2} en lim f(x) voor x → 2 is −∞. Wat teken je?',['Een verticale asymptoot x = 2, de grafiek gaat er naar beneden','Een open bolletje in (2, −∞)','Een horizontale asymptoot y = 2','Een nulwaarde in x = 2'],'−∞ in een punt = naar beneden langs een verticale asymptoot.','verticale|vertical'],
+['De rechterlimiet in x = 1 is −1, de linkerlimiet is 2 en f(1) = 2. Waar staat het volle bolletje?',['Op (1, 2), aan het einde van het linkerstuk','Op (1, −1), aan het begin van het rechterstuk','Op beide plaatsen','Nergens'],'Het volle bolletje staat op hoogte f(1) = 2.','','',1],
+['De grafiek blijft rechts steeds hoger stijgen. Wat is lim f(x) voor x → +∞?',['+∞','0','Bestaat niet','De laatste y-waarde op het blad'],'Willekeurig groot = +∞.','+∞|plus oneindig'],
+['Kan een functie een limiet hebben in x = a terwijl f(a) niet bestaat?',['Ja, bv. bij een gat in de grafiek','Nee, nooit','Enkel bij een verticale asymptoot','Enkel als f(a) = 0'],'Limiet en functiewaarde zijn twee verschillende dingen.','ja','S'],
+['Kan f(a) bestaan terwijl de limiet in a niet bestaat?',['Ja, bv. bij een sprong met een vol bolletje','Nee, nooit','Enkel als a = 0','Enkel bij veeltermfuncties'],'Bij een sprong verschillen links en rechts.','ja','S'],
+['Heeft een veeltermfunctie ooit een sprong of een gat?',['Nee: haar limiet is altijd gelijk aan haar functiewaarde','Ja, bij elke nulwaarde','Ja, bij elk extremum','Enkel bij een oneven graad'],'Daarom mag je bij veeltermen gewoon invullen.','nee']],
+hq:[
+['Links en rechts in 3 is de limiet 2, maar f(3) = 4. Wat is juist?',['De limiet in 3 is 2, maar f(3) = 4','De limiet in 3 is 4','De limiet in 3 bestaat niet','f(3) = 2 en de limiet is 4'],'Een vol bolletje boven het gat verandert de limiet niet.','','S',1],
+['dom f = ℝ \\ {−2, 1}, met in −2 en in 1 een oneindige limiet. Hoeveel verticale asymptoten?',['2','1','0','3'],'x = −2 en x = 1.','2|twee'],
+['De grafiek kruipt links naar y = −2 en rechts naar y = 2. Hoeveel horizontale asymptoten?',['2','1','0','4'],'Twee verschillende eindige limieten in −∞ en +∞.','2|twee'],
+['Nulwaarden −3, 0 en 2, lim f(x) voor x → −∞ is −∞, en de grafiek snijdt telkens de x-as. Wat is het teken van f tussen −3 en 0?',['Positief','Negatief','Nul','Kan je niet weten'],'Links van −3 is f negatief, na het snijpunt positief.','positief|boven','S'],
+['Gegeven: f(5) = −3 en f bereikt een relatief maximum in (5, 3). Kan dat?',['Nee: f(5) kan maar één waarde hebben','Ja, als er een sprong is','Ja, een maximum mag overal liggen','Ja, als 5 niet in het domein ligt'],'Een functie geeft bij elke x hoogstens één y.','nee','S'],
+['Linkerlimiet in 0 is +∞, rechterlimiet in 0 is −∞. Wat is lim f(x) voor x → 0?',['Bestaat niet','+∞','−∞','0'],'Links en rechts verschillen.','bestaat niet|/'],
+['dom f = ℝ, lim f(x) voor x → 2 is 5, maar f(2) = 1. Wat teken je in x = 2?',['Een open bolletje op (2, 5) en een vol bolletje op (2, 1)','Een vol bolletje op (2, 5)','Een verticale asymptoot x = 2','Een open bolletje op (2, 1)'],'Limiet = waar de grafiek naartoe gaat, functiewaarde = het volle bolletje.','','',1],
+['Wat herken je aan "lim f(x) voor x → +∞ is 2"?',['Een horizontale asymptoot y = 2','Een verticale asymptoot x = 2','Een nulwaarde 2','Een buigpunt bij x = 2'],'Eindige limiet in oneindig.','horizontale|horizontal']]},
+{id:'m2',icon:'graph',t:'Limieten berekenen',s:'Toets 3 · veeltermfuncties',qs:[
+['Bereken: lim (x² + 3x − 1) voor x → 2',['9','7','10','3'],'Invullen: 4 + 6 − 1 = 9.','9'],
+['Bereken: lim (2x³ − x² + 4x − 7) voor x → −1',['−14','−12','−4','0'],'2(−1)³ − (−1)² + 4(−1) − 7 = −2 − 1 − 4 − 7 = −14.','-14'],
+['Bereken: lim (x³ − 5x) voor x → 3',['12','42','−12','2'],'27 − 15 = 12.','12'],
+['Bereken: lim (x⁴ − 3x²) voor x → −2',['4','28','−4','−28'],'16 − 12 = 4. Let op: (−2)⁴ = 16.','4','S'],
+['Bereken: lim (5x³ − 2x + 7) voor x → 0',['7','0','5','10'],'Alles met x valt weg.','7'],
+['Bereken: lim (−2x² + 5 − 3x³) voor x → +∞',['−∞','+∞','5','−3'],'lim(−3x³) = −∞.','-∞|min oneindig'],
+['Bereken: lim (−2x² + 5 − 3x³) voor x → −∞',['+∞','−∞','5','−2'],'lim(−3x³): x³ → −∞ en −3 · (−∞) = +∞.','+∞|plus oneindig','S'],
+['Bereken: lim (2x − 1)(4 − 3x²)(3x + 5) voor x → −∞',['−∞','+∞','−18','0'],'2x · (−3x²) · 3x = −18x⁴ → −∞.','-∞|min oneindig'],
+['Bereken: lim (4x⁵ − 100x⁴) voor x → +∞',['+∞','−∞','−96','0'],'De hoogstegraadsterm 4x⁵ wint, hoe groot 100 ook is.','+∞|plus oneindig','S'],
+['Bereken: lim (x⁴ + x³) voor x → −∞',['+∞','−∞','0','1'],'x⁴ → +∞ (even macht).','+∞|plus oneindig'],
+['Bereken: lim (3x³ + 2x²) voor x → −∞',['−∞','+∞','5','0'],'3x³ → −∞ (oneven macht, positieve coëfficiënt).','-∞|min oneindig'],
+['Bereken: lim (−x⁶ + 2x) voor x → +∞',['−∞','+∞','1','0'],'−x⁶ → −∞.','-∞|min oneindig'],
+['Bereken: lim (−5x³ + x) voor x → −∞',['+∞','−∞','−4','0'],'−5 · (−∞) = +∞.','+∞|plus oneindig','S'],
+['Welke term bepaalt lim (7 − 2x + 6x⁴ − x³) voor x → +∞?',['6x⁴','7','−x³','−2x'],'De term met de hoogste exponent.','#6x4'],
+['Bereken: lim (1 − x)(x² + 2) voor x → +∞',['−∞','+∞','2','1'],'−x · x² = −x³ → −∞.','-∞|min oneindig'],
+['Bereken: lim (x − 3)² voor x → −∞',['+∞','−∞','9','0'],'(x − 3)² gedraagt zich als x² → +∞.','+∞|plus oneindig'],
+['Bereken: lim (x − 1)(x + 5) voor x → 1',['0','6','−4','5'],'(1 − 1)(1 + 5) = 0.','0'],
+['Bereken: lim (x² + x − 6) voor x → −3',['0','−12','6','−6'],'9 − 3 − 6 = 0.','0'],
+['Waarom mag je bij x → ±∞ de andere termen weglaten?',['De hoogstegraadsterm wordt veel groter dan alle andere termen','De andere termen worden altijd nul','Dat mag enkel bij even machten','Omdat de limiet dan altijd +∞ is'],'Voor grote x overheerst de hoogste macht.','hoogste|grootste|overheers'],
+['Waarom mag je bij x → a gewoon invullen bij een veeltermfunctie?',['Een veelterm heeft geen sprongen of gaten: limiet = functiewaarde','Omdat elke limiet een functiewaarde is','Enkel als a positief is','Omdat a altijd een nulwaarde is'],'Veeltermfuncties zijn overal continu.','sprong|gat|continu'],
+['Bereken: lim (2 − x³)(x + 1) voor x → +∞',['−∞','+∞','2','−1'],'−x³ · x = −x⁴ → −∞.','-∞|min oneindig'],
+['Bereken: lim (x² − 4)(3 − x) voor x → −∞',['+∞','−∞','−12','0'],'x² · (−x) = −x³, en x → −∞ geeft +∞.','+∞|plus oneindig','S'],
+['Bereken: lim (2x³ − x² + 4x − 5) voor x → −1',['−12','−14','−2','0'],'−2 − 1 − 4 − 5 = −12.','-12']],
+hq:[
+['Bereken: lim (−2x + 1)³ voor x → −∞',['+∞','−∞','1','−8'],'(−2x)³ = −8x³, en −8 · (−∞) = +∞.','+∞|plus oneindig','S'],
+['Bereken: lim (x³ − 1000x²) voor x → +∞',['+∞','−∞','−1000','0'],'x³ wint altijd van x², ook met 1000 ervoor.','+∞|plus oneindig','S'],
+['Bereken: lim (x − 2)(x² + 7) voor x → 2',['0','11','−11','7'],'(2 − 2)(4 + 7) = 0.','0'],
+['Bereken: lim (1 − 2x²)(1 + 3x²) voor x → −∞',['−∞','+∞','1','−6'],'−2x² · 3x² = −6x⁴ → −∞.','-∞|min oneindig'],
+['Bereken: lim (4x² − 2x + 3) voor x → 1/2',['3','1','4','2'],'4 · ¼ − 1 + 3 = 1 − 1 + 3 = 3.','3'],
+['Bereken: lim (−x)⁵ voor x → −∞',['+∞','−∞','0','−1'],'(−x)⁵ = −x⁵ en −(−∞) = +∞.','+∞|plus oneindig'],
+['Bereken: lim (5 − 2x)(x − 4)(3 + x) voor x → +∞',['−∞','+∞','−60','−2'],'−2x · x · x = −2x³ → −∞.','-∞|min oneindig'],
+['Bereken: lim (x³ + 2x²) voor x → −2',['0','−16','16','−8'],'−8 + 8 = 0.','0']]},
+{id:'m3',icon:'tangent',t:'Verandering en raaklijn',s:'Toets 3 · werkblad raaklijn',qs:[
+['Wat is de meetkundige betekenis van de gemiddelde verandering op [a, b]?',['De rico van de koorde door (a, f(a)) en (b, f(b))','De rico van de raaklijn in a','De oppervlakte onder de grafiek','Het verschil f(b) − f(a)'],'Gemiddeld = koorde (snijlijn).','koorde|snijlijn'],
+['Wat is de meetkundige betekenis van de afgeleide f′(a)?',['De rico van de raaklijn aan de grafiek in (a, f(a))','De rico van de koorde door twee punten','De hoogte f(a)','De nulwaarde van f'],'Ogenblikkelijk = raaklijn.','raaklijn'],
+['Gemiddelde verandering van f(x) = x² op [1, 3]?',['4','8','2','6'],'(9 − 1) / (3 − 1) = 4.','4'],
+['Gemiddelde verandering van f(x) = x² + x op [1, 3]?',['5','10','7','4'],'f(1) = 2, f(3) = 12: (12 − 2) / 2 = 5.','5'],
+['Gemiddelde verandering van f(x) = x³ op [−1, 2]?',['3','9','12','7/3'],'(8 − (−1)) / (2 − (−1)) = 9 / 3 = 3.','3','S'],
+['s(t) = −8t² + 96t (km, uur). Hoeveel km na 2 uur?',['160 km','192 km','64 km','128 km'],'−32 + 192 = 160.','160'],
+['s(t) = −8t² + 96t. Ogenblikkelijke snelheid na 2 uur?',['64 km/h','80 km/h','72 km/h','160 km/h'],'s′(t) = −16t + 96, s′(2) = 64.','64'],
+['s(t) = −8t² + 96t. Gemiddelde snelheid tussen 1 en 2 uur?',['72 km/h','64 km/h','80 km/h','160 km/h'],'s(1) = 88: (160 − 88) / 1 = 72.','72'],
+['Hoe heet (f(b) − f(a)) / (b − a)?',['Het differentiequotiënt','Het differentiaalquotiënt','De tweede afgeleide','De limietdefinitie'],'Differentiequotiënt = gemiddelde verandering.','#differentiequotient|hetdifferentiequotient'],
+['f(x) = x³ + 3x. Bereken f′(2).',['15','12','14','9'],'f′(x) = 3x² + 3: 12 + 3 = 15.','15'],
+['f(x) = x³ + 3x. Bereken f′(−2).',['15','−15','9','−9'],'3 · 4 + 3 = 15: het kwadraat maakt −2 positief.','15','S'],
+['Raaklijn aan f(x) = x³ + 2x² − 1 in x = 1?',['y = 7x − 5','y = 7x − 2','y = 5x − 3','y = 2x + 5'],'m = 3 + 4 = 7, punt (1, 2): y − 2 = 7(x − 1).','#y=7x-5'],
+['Raaklijn aan f(x) = 2x³ + x² − 1 in x = 1?',['y = 8x − 6','y = 8x − 2','y = 6x − 4','y = 2x + 8'],'m = 6 + 2 = 8, punt (1, 2): y − 2 = 8(x − 1).','#y=8x-6'],
+['Raaklijn aan f(x) = 2x² + 3x − 1 in x = 1?',['y = 7x − 3','y = 7x + 4','y = 4x − 3','y = 7x − 4'],'m = 4 + 3 = 7, punt (1, 4).','#y=7x-3'],
+['Raaklijn aan f(x) = x³ − 3x + 2 in x = 2?',['y = 9x − 14','y = 9x − 4','y = 4x + 9','y = 12x − 20'],'m = 12 − 3 = 9, punt (2, 4).','#y=9x-14'],
+['Raaklijn aan f(x) = 2x³ − x² + 3x − 4 in x = −1?',['y = 11x + 1','y = 11x − 10','y = 7x − 3','y = −11x − 21'],'m = 6 + 2 + 3 = 11, punt (−1, −10).','#y=11x+1'],
+['Raaklijn aan f(x) = x⁴ − 2x² + 3 in x = 1?',['y = 2','y = 2x','y = 4x − 2','y = x + 1'],'m = 4 − 4 = 0: horizontale raaklijn door (1, 2).','#y=2|2','S'],
+['Raaklijn aan f(x) = 2x³ − 3x² − 12x + 5 in x = −2?',['y = 24x + 49','y = 24x − 47','y = 12x + 25','y = 24x + 1'],'m = 24 + 12 − 12 = 24, punt (−2, 1).','#y=24x+49'],
+['Hoe is de raaklijn in een extremum?',['Horizontaal (rico 0)','Verticaal','Altijd stijgend','Ze bestaat niet'],'In een top of dal is f′ = 0.','horizontaal|0|nul'],
+['Welke formule gebruik je voor de raaklijn?',['y − y₁ = m(x − x₁)','y = m · x₁ + y₁','y − x₁ = m(y − y₁)','m = y₁ / x₁'],'Met m = f′(a) en (x₁, y₁) = (a, f(a)).','','',1],
+['Wat is m bij de raaklijn aan f in x = a?',['f′(a)','f(a)','a','f′(0)'],'De afgeleide in het raakpunt.','','',1],
+['s(t) = −8t² + 96t. Op welk tijdstip zou de snelheid 0 zijn?',['t = 6 uur','t = 12 uur','t = 3 uur','t = 8 uur'],'−16t + 96 = 0 ⇔ t = 6.','6'],
+['s(t) = −8t² + 96t. Gemiddelde snelheid tussen 2 en 3 uur?',['56 km/h','72 km/h','48 km/h','64 km/h'],'s(3) = 216, s(2) = 160: 56 / 1 = 56.','56'],
+['Wat is de limietdefinitie van f′(a)?',['lim (f(a + h) − f(a)) / h voor h → 0','lim (f(a) − h) / h voor h → 0','lim f(a + h) voor h → 0','lim (f(b) − f(a)) voor b → +∞'],'Het differentiequotiënt met een steeds kleiner interval.','','',1]],
+hq:[
+['f(x) = x² − 3x. Bereken f′(4) met de limietdefinitie.',['5','4','8','13'],'(f(4 + h) − f(4)) / h = 5 + h → 5.','5'],
+['f(x) = x³ + 3x. Wat is (f(2 + h) − f(2)) / h na vereenvoudigen?',['15 + 6h + h²','15 + h','12 + 6h + h²','14 + 15h'],'f(2 + h) = 14 + 15h + 6h² + h³ en f(2) = 14.','','',1],
+['Raaklijn aan f(x) = x³ − 2x² + 4 in x = 2?',['y = 4x − 4','y = 4x + 4','y = 8x − 12','y = 4x'],'m = 12 − 8 = 4, punt (2, 4).','#y=4x-4'],
+['In welk punt is de raaklijn aan f(x) = x² − 6x horizontaal?',['(3, −9)','(3, 9)','(6, 0)','(0, 0)'],'f′(x) = 2x − 6 = 0 ⇔ x = 3, f(3) = −9.','>3;-9'],
+['f(x) = x². Gemiddelde verandering op [2, 2 + h]?',['4 + h','4','2 + h','4h + h²'],'(4 + 4h + h² − 4) / h = 4 + h. Voor h → 0 krijg je f′(2) = 4.','','',1],
+['Rico van de raaklijn aan f(x) = 1/x in x = 2?',['−1/4','1/4','−1/2','1/2'],'f′(x) = −1/x², dus −1/4.','-1/4|-0,25'],
+['Vrije val: s(t) = 5t² (m, s). Snelheid na 3 s?',['30 m/s','45 m/s','15 m/s','10 m/s'],'s′(t) = 10t.','30'],
+['s(t) = −6t² + 72t. Gemiddelde snelheid tussen 1 en 3 uur?',['48 km/h','36 km/h','54 km/h','96 km/h'],'s(3) = 162, s(1) = 66: 96 / 2 = 48.','48']]},
+{id:'m4',icon:'deriv',t:'Afgeleiden',s:'Toets 4 · berekenen',qs:[
+['D(x⁵) =',['5x⁴','5x⁵','x⁴','4x⁵'],'Machtsregel: n · xⁿ⁻¹.','#5x4'],
+['D(3x⁴) =',['12x³','12x⁴','3x³','7x³'],'3 · 4x³.','#12x3'],
+['D(7) =',['0','7','1','7x'],'De afgeleide van een constante is 0.','0'],
+['D(√4) =',['0','1/4','1/(2√4)','2'],'√4 = 2 is een getal: afgeleide 0.','0','S'],
+['D(−3x) =',['−3','−3x','3','0'],'D(ax) = a.','-3'],
+['D(x² + x) =',['2x + 1','2x','x + 1','2x² + 1'],'Som: 2x + 1.','#2x+1'],
+['D(√x) =',['1 / (2√x)','2√x','1 / √x','√x / 2'],'√x = x^(1/2) → ½ x^(−1/2).','#1/(2√x)|1/2√x','',1],
+['D(1/x) =',['−1/x²','1/x²','−1/x','ln x'],'x⁻¹ → −x⁻².','#-1/x2|-x-2'],
+['D(x⁻³) =',['−3/x⁴','−3/x²','3/x⁴','−3x⁻²'],'−3x⁻⁴: de exponent wordt kleiner.','#-3/x4|-3x-4'],
+['D(x⁻²) =',['−2/x³','−2/x','2/x³','−2x⁻¹'],'−2x⁻³.','#-2/x3|-2x-3'],
+['D(−1/x) =',['1/x²','−1/x²','1/x','−x⁻²'],'−x⁻¹ → +x⁻²: dubbel minteken.','#1/x2|x-2','S'],
+['D(4√x) =',['2/√x','4/√x','2√x','1/(4√x)'],'4 · ½ x^(−1/2).','','',1],
+['D(⁴√x) =',['1 / (4 · ⁴√(x³))','1 / (4 · ⁴√x)','4 · ⁴√(x³)','1 / ⁴√(x³)'],'x^(1/4) → ¼ x^(−3/4).','','',1],
+['D(∛(x²)) =',['2 / (3 · ∛x)','2 / (3 · ∛(x²))','3 / (2 · ∛x)','2∛x / 3'],'x^(2/3) → ⅔ x^(−1/3).','','',1],
+['D(2x³ − 5x² + 4x − 1) =',['6x² − 10x + 4','6x² − 10x + 3','6x³ − 10x² + 4','2x² − 5x + 4'],'Per term afleiden.','#6x2-10x+4'],
+['D(½x⁴ − ⅔x³ + 5x² − 4x) =',['2x³ − 2x² + 10x − 4','2x³ − 2x² + 10x','x³ − 2x² + 10x − 4','2x⁴ − 2x³ + 10x − 4'],'½ · 4x³ = 2x³ en ⅔ · 3x² = 2x².','#2x3-2x2+10x-4'],
+['D(3x⁴ + ⁴√x − 3x − π) =',['12x³ + 1/(4 · ⁴√(x³)) − 3','12x³ + 1/(4 · ⁴√(x³)) − 3 − 1','12x³ + 4 · ⁴√(x³) − 3','12x³ + 1/(4 · ⁴√x) − 3x'],'π is een constante: afgeleide 0.','','S',1],
+['D((−3x³ + 8x − 6) / x²) =',['−3 − 8/x² + 12/x³','−9x² + 8','−3 + 8/x² − 12/x³','(−9x² + 8) / (2x)'],'Splits eerst: −3x + 8x⁻¹ − 6x⁻².','','S',1],
+['D(3x / (2x³)) =',['−3/x³','−9/(2x⁴)','3/(2x²)','−3/(2x³)'],'3x / (2x³) = (3/2)x⁻², afgeleide −3x⁻³.','','',1],
+['Hoe schrijf je 1 / ∛(x²) als macht van x?',['x^(−2/3)','x^(2/3)','x^(−3/2)','x^(3/2)'],'Wortel = gebroken exponent, in de noemer = negatief.','#x-2/3','',0],
+['Hoe schrijf je √x als macht van x?',['x^(1/2)','x²','x^(−1/2)','x^(−2)'],'De vierkantswortel is de macht ½.','#x1/2|x0.5'],
+['D(x⁻⁴) =',['−4/x⁵','−4/x³','4/x⁵','−4x⁻³'],'−4x⁻⁵.','#-4/x5|-4x-5'],
+['D(x³ + 3x) =',['3x² + 3','3x² + 3x','x² + 3','3x³ + 3'],'3x² + 3.','#3x2+3'],
+['Welke regel zegt: D(c · f) = c · Df?',['De regel van de constante factor','De somregel','De machtsregel','De kettingregel'],'Een getal ervoor blijft staan.','constante|factor']],
+hq:[
+['D(3x⁴ + ⁴√x − 3x − 7) =',['12x³ + 1/(4 · ⁴√(x³)) − 3','12x³ + 1/(4 · ⁴√x) − 3','12x³ + 4 · ⁴√(x³) − 3','12x³ + 1/(4 · ⁴√(x³)) − 3 − 7'],'⁴√x = x^(1/4) → ¼ x^(−3/4).','','',1],
+['D(⅓x⁶ − 4/∛(x²)) =',['2x⁵ + 8/(3 · ∛(x⁵))','2x⁵ − 8/(3 · ∛(x⁵))','2x⁵ + 8/(3 · ∛x)','6x⁵ + 8/(3 · ∛(x⁵))'],'−4x^(−2/3) → −4 · (−⅔) x^(−5/3) = +(8/3) x^(−5/3).','','S',1],
+['D(1/(2 · ⁶√(x⁵)) + 3x/(2x³)) =',['−5/(12 · ⁶√(x¹¹)) − 3/x³','5/(12 · ⁶√(x¹¹)) − 3/x³','−5/(12 · ⁶√(x⁵)) − 3/x³','−5/(12 · ⁶√(x¹¹)) + 3/x³'],'½ x^(−5/6) → −(5/12) x^(−11/6); (3/2) x⁻² → −3x⁻³.','','',1],
+['D(2x⁵ + ∛x − 2x − 5) =',['10x⁴ + 1/(3 · ∛(x²)) − 2','10x⁴ + 1/(3 · ∛x) − 2','10x⁴ + 3 · ∛(x²) − 2','10x⁴ + 1/(3 · ∛(x²)) − 7'],'x^(1/3) → ⅓ x^(−2/3).','','',1],
+['D(2/(5 · ⁴√x) − 3x/(4x²)) =',['−1/(10 · ⁴√(x⁵)) + 3/(4x²)','1/(10 · ⁴√(x⁵)) − 3/(4x²)','−1/(10 · ⁴√(x³)) + 3/(4x²)','−2/(5 · ⁴√(x⁵)) + 3/(4x²)'],'(2/5)x^(−1/4) → −(1/10) x^(−5/4); −(3/4)x⁻¹ → +(3/4)x⁻².','','',1],
+['D(7x⁴ + 2/∛(x⁵) − 9x) =',['28x³ − 10/(3 · ∛(x⁸)) − 9','28x³ + 10/(3 · ∛(x⁸)) − 9','28x³ − 10/(3 · ∛(x²)) − 9','28x³ − 2/(3 · ∛(x⁸)) − 9'],'2x^(−5/3) → −(10/3) x^(−8/3).','','',1],
+['D(−4x³ + 7x − 5/x²) =',['−12x² + 7 + 10/x³','−12x² + 7 − 10/x³','−12x² + 7 + 5/x³','−12x² + 10/x³'],'−5x⁻² → +10x⁻³.','#-12x2+7+10/x3'],
+['D((2x⁴ − 6x + 3) / x²) =',['4x + 6/x² − 6/x³','4x − 6/x² + 6/x³','(8x³ − 6) / (2x)','4x + 6/x² + 6/x³'],'Splits: 2x² − 6x⁻¹ + 3x⁻².','','',1]]},
+{id:'m5',icon:'curve',t:'Verloop van functies',s:'Toets 5 · extrema en buigpunten',qs:[
+['Df > 0 op een interval betekent:',['f stijgt','f daalt','f is convex','f heeft een buigpunt'],'Positieve afgeleide = stijgen.','stijg'],
+['D²f < 0 op een interval betekent:',['f is concaaf','f is convex','f stijgt','f daalt'],'Negatieve tweede afgeleide = concaaf (∩).','concaaf|bol'],
+['D²f > 0 op een interval betekent:',['f is convex','f is concaaf','f daalt','f heeft een maximum'],'Positieve tweede afgeleide = convex (∪).','convex|hol'],
+['Df wisselt in a van + naar −. Wat heeft f in a?',['Een relatief maximum','Een relatief minimum','Een buigpunt','Een nulwaarde'],'Eerst stijgen, dan dalen: een top.','maximum|max'],
+['Df wisselt in a van − naar +. Wat heeft f in a?',['Een relatief minimum','Een relatief maximum','Een buigpunt','Een asymptoot'],'Eerst dalen, dan stijgen: een dal.','minimum|min'],
+['D²f wordt nul en wisselt van teken in a. Wat heeft f in a?',['Een buigpunt','Een maximum','Een minimum','Een nulwaarde'],'De kromming verandert.','buigpunt'],
+['"Een nulwaarde van de eerste afgeleide geeft altijd een extremum." Juist of fout?',['Fout: Df moet ook van teken wisselen (bv. x³ in 0)','Juist','Juist, maar enkel bij veeltermen','Fout: het geeft altijd een buigpunt'],'f(x) = x³: Df(0) = 0, maar geen extremum.','fout|nee','S'],
+['Welke functie heeft een extremum? f₁ = x³ − 2, f₂ = x³ + 2x, f₃ = x³ − 3x²',['Enkel f₃','Enkel f₁','Alle drie','Twee van de drie'],'Enkel Df₃ = 3x(x − 2) wisselt van teken.','#f3|enkelf3','S'],
+['f(x) = x³ − 6x² + 9x + 2. Wat is Df(x)?',['3x² − 12x + 9','3x² − 12x + 2','x² − 6x + 9','3x² − 6x + 9'],'Per term afleiden.','#3x2-12x+9'],
+['f(x) = x³ − 6x² + 9x + 2. Nulwaarden van Df?',['x = 1 en x = 3','x = −2 en x = −6','x = 2','x = 0 en x = 3'],'3(x − 1)(x − 3) = 0.','1;3'],
+['f(x) = x³ − 6x² + 9x + 2. Relatief maximum?',['(1, 6)','(3, 2)','(2, 4)','(1, 2)'],'f(1) = 1 − 6 + 9 + 2 = 6.','>1;6'],
+['f(x) = x³ − 6x² + 9x + 2. Relatief minimum?',['(3, 2)','(1, 6)','(2, 4)','(3, 6)'],'f(3) = 27 − 54 + 27 + 2 = 2.','>3;2'],
+['f(x) = x³ − 6x² + 9x + 2. Buigpunt?',['(2, 4)','(1, 6)','(3, 2)','(2, 2)'],'D²f = 6x − 12 = 0 ⇔ x = 2, f(2) = 4.','>2;4'],
+['f(x) = x³ − 6x² + 9x + 2. Waar is f concaaf?',['Op ]−∞, 2[','Op ]2, +∞[','Op ]1, 3[','Overal'],'D²f = 6x − 12 < 0 voor x < 2.','','',1],
+['f(x) = x³ − 3x² − 9x + 5. Relatief maximum?',['(−1, 10)','(3, −22)','(1, −6)','(1, 10)'],'f(−1) = −1 − 3 + 9 + 5 = 10.','>-1;10'],
+['f(x) = x³ − 3x² − 9x + 5. Relatief minimum?',['(3, −22)','(−1, 10)','(1, −6)','(3, 22)'],'f(3) = 27 − 27 − 27 + 5 = −22.','>3;-22'],
+['f(x) = x³ − 3x² − 9x + 5. Buigpunt?',['(1, −6)','(−1, 10)','(3, −22)','(1, 6)'],'D²f = 6x − 6 = 0 ⇔ x = 1.','>1;-6'],
+['Hoeveel buigpunten heeft een derdegraadsfunctie?',['Precies één','Geen','Twee','Drie'],'D²f is van de eerste graad: één nulwaarde met tekenwissel.','1|een|één'],
+['Een derdegraadsfunctie heeft een maximum in (−1, 10) en een minimum in (3, −22). Waar ligt het buigpunt?',['(1, −6)','(1, 6)','(2, −16)','(0, 5)'],'Precies in het midden: x = 1, y = (10 − 22) / 2 = −6.','>1;-6','S'],
+['Df > 0 voor x < 2, Df(2) = 0, Df < 0 voor x > 2. Wat heeft f in 2?',['Een relatief maximum','Een relatief minimum','Een buigpunt','Niets bijzonders'],'Van stijgen naar dalen.','maximum|max','S'],
+['D²f < 0 voor x < 4 en D²f > 0 voor x > 4. Wat heeft f in 4?',['Een buigpunt','Een maximum','Een minimum','Een asymptoot'],'Van concaaf naar convex.','buigpunt'],
+['f(x) = x³ − 3x. Extrema?',['Maximum (−1, 2) en minimum (1, −2)','Maximum (1, 2) en minimum (−1, −2)','Enkel een minimum (0, 0)','Geen extrema'],'Df = 3x² − 3 = 0 ⇔ x = ±1.','','',1],
+['f(x) = x² − 4x + 1. Minimum?',['(2, −3)','(2, 1)','(−2, 13)','(4, 1)'],'Df = 2x − 4 = 0 ⇔ x = 2, f(2) = −3.','>2;-3'],
+['f(x) = −x² + 6x. Maximum?',['(3, 9)','(6, 0)','(9, 3)','(0, 0)'],'Df = −2x + 6 = 0 ⇔ x = 3.','>3;9'],
+['Is f(x) = x³ + 2x overal stijgend?',['Ja: Df = 3x² + 2 is altijd positief','Nee, ze daalt voor x < 0','Nee, ze heeft een maximum','Enkel voor x > 0'],'Een kwadraat plus 2 is nooit nul.','ja']],
+hq:[
+['f(x) = −x³ + 3x² + 9x − 2. Relatief minimum?',['(−1, −7)','(3, 25)','(1, 9)','(−1, 7)'],'Df = −3(x − 3)(x + 1); f(−1) = −7.','>-1;-7'],
+['f(x) = −x³ + 3x² + 9x − 2. Relatief maximum?',['(3, 25)','(−1, −7)','(1, 9)','(3, 27)'],'f(3) = −27 + 27 + 27 − 2 = 25.','>3;25'],
+['f(x) = −x³ + 3x² + 9x − 2. Buigpunt?',['(1, 9)','(1, 11)','(3, 25)','(0, −2)'],'D²f = −6x + 6 = 0 ⇔ x = 1, f(1) = 9.','>1;9'],
+['f(x) = −x³ + 3x² + 9x − 2. Waar is f convex?',['Op ]−∞, 1[','Op ]1, +∞[','Op ]−1, 3[','Nergens'],'D²f = −6x + 6 > 0 voor x < 1.','','S',1],
+['Hoeveel extrema heeft f(x) = x⁴ − 2x²?',['3','2','1','4'],'Df = 4x(x − 1)(x + 1): minima in ±1, maximum in 0.','3|drie'],
+['Hoeveel buigpunten heeft f(x) = x⁴ − 6x²?',['2','1','0','3'],'D²f = 12x² − 12 = 0 ⇔ x = ±1, met tekenwissel.','2|twee'],
+['Heeft f(x) = x⁴ een buigpunt in x = 0?',['Nee: D²f = 12x² wisselt niet van teken','Ja: D²f(0) = 0','Ja, het is een maximum','Nee, x⁴ is niet afleidbaar'],'D²f(0) = 0 is niet genoeg: er moet een tekenwissel zijn.','nee','S'],
+['f(x) = x³ − 3x². Wat zijn de x-waarden van de extrema?',['0 en 2','0 en 3','1 en 2','−1 en 0'],'Df = 3x² − 6x = 3x(x − 2).','0;2']]},
+{id:'m6',icon:'logx',t:'Logaritmen',s:'Definitie, schatten en ln',qs:[
+['log₂ 8 =',['3','4','2','16'],'2³ = 8.','3'],
+['log₃ 81 =',['4','3','27','9'],'3⁴ = 81.','4'],
+['log 1000 =',['3','100','4','10'],'10³ = 1000.','3'],
+['log 0,001 =',['−3','3','−2','0,001'],'10⁻³ = 0,001.','-3'],
+['log₅ 1 =',['0','1','5','bestaat niet'],'5⁰ = 1.','0'],
+['log₇ 7 =',['1','0','7','49'],'7¹ = 7.','1'],
+['log₃ (1/9) =',['−2','2','1/2','−3'],'3⁻² = 1/9.','-2'],
+['log₂ (−4) =',['Bestaat niet','−2','2','−4'],'Een macht van 2 is nooit negatief.','bestaat niet|/','S'],
+['log₄ 2 =',['1/2','2','4','1/4'],'4^(1/2) = √4 = 2.','1/2|0,5','S'],
+['log₅ √5 =',['1/2','5','2','√5'],'5^(1/2) = √5.','1/2|0,5'],
+['log 10⁻⁷ =',['−7','7','10','−10'],'log 10ʳ = r.','-7'],
+['log₁ 3 =',['Bestaat niet','0','1','3'],'Grondtal 1 kan niet: 1ʳ is altijd 1.','bestaat niet|/','S'],
+['2^(log₂ 8) =',['8','3','2','16'],'a^(logₐ b) = b.','8'],
+['7^(log₇ 12) =',['12','7','log 12','1'],'a^(logₐ b) = b.','12'],
+['2ʳ = 128. Hoeveel is r?',['7','6','8','64'],'r = log₂ 128 = 7.','7'],
+['Schrijf 8ᵏ = w als logaritme.',['log₈ w = k','log_k w = 8','log₈ k = w','log_w 8 = k'],'Grondtal blijft het grondtal.','','',1],
+['Schrijf log₂ 128 = 7 in exponentiële vorm.',['2⁷ = 128','7² = 128','128² = 7','2¹²⁸ = 7'],'logₐ b = r ⇔ aʳ = b.','#27=128','',1],
+['Tussen welke gehele getallen ligt log₃ 30?',['3 en 4','2 en 3','9 en 10','4 en 5'],'27 < 30 < 81.','3;4'],
+['Tussen welke gehele getallen ligt log₂ 45?',['5 en 6','4 en 5','6 en 7','22 en 23'],'32 < 45 < 64.','5;6'],
+['Tussen welke gehele getallen ligt log 0,0074?',['−3 en −2','−2 en −1','2 en 3','0 en 1'],'0,001 < 0,0074 < 0,01.','-3;-2','S'],
+['Tussen welke gehele getallen ligt log 950?',['2 en 3','9 en 10','3 en 4','1 en 2'],'100 < 950 < 1000.','2;3'],
+['Welk grondtal hebben Briggse logaritmen?',['10','e','2','1'],'log = log₁₀.','10'],
+['ln e =',['1','0','e','2,718'],'eˡ = e.','1'],
+['ln 1 =',['0','1','e','bestaat niet'],'e⁰ = 1.','0'],
+['ln e² =',['2','e²','1','2e'],'ln eʳ = r.','2'],
+['ln (1/√e) =',['−1/2','1/2','−2','−e'],'1/√e = e^(−1/2).','-1/2|-0,5','S'],
+['Hoeveel is e, op 2 decimalen?',['2,72','3,14','2,27','1,72'],'Het getal van Euler ≈ 2,71828.','2,72|2,71'],
+['Wat is ln?',['De logaritme met grondtal e','De logaritme met grondtal 10','De logaritme met grondtal 2','Het omgekeerde van log 10'],'Natuurlijke logaritme.','grondtal e|natuurlijk','',1]],
+hq:[
+['log₁₀₀ 10 =',['1/2','10','2','1/10'],'100^(1/2) = 10.','1/2|0,5','S'],
+['log₈ 4 =',['2/3','1/2','3/2','2'],'8^(2/3) = (∛8)² = 4.','2/3'],
+['log₁/₃ 243 =',['−5','5','1/5','−1/5'],'(1/3)⁻⁵ = 3⁵ = 243.','-5','S'],
+['log₂ √2 =',['1/2','2','√2','1'],'2^(1/2) = √2.','1/2|0,5'],
+['log₉ 27 =',['3/2','3','2/3','1/3'],'9^(3/2) = (√9)³ = 27.','3/2|1,5'],
+['Tussen welke gehele getallen ligt log₄ 200?',['3 en 4','2 en 3','4 en 5','50 en 51'],'64 < 200 < 256.','3;4'],
+['ln ∛e =',['1/3','3','e/3','−3'],'∛e = e^(1/3).','1/3'],
+['log (100 √10) =',['5/2','2','3','10'],'100 √10 = 10² · 10^(1/2) = 10^(5/2).','5/2|2,5']]},
+{id:'m7',icon:'lnx',t:'Rekenregels en toepassingen',s:'Logaritmen · Nando 2',qs:[
+['log(p · q) =',['log p + log q','log p · log q','log p − log q','p · log q'],'Productregel.','','',1],
+['log(p / q) =',['log p − log q','log p / log q','log q − log p','log(p − q)'],'Quotiëntregel.','','',1],
+['log(pʳ) =',['r · log p','(log p)ʳ','log p + r','p · log r'],'Machtsregel.','','',1],
+['log 2 + log 5 =',['1','log 7','10','0,7'],'log(2 · 5) = log 10 = 1.','1'],
+['log₁₂ 4 − log₁₂ 48 =',['−1','1','log₁₂ 44','−44'],'log₁₂(4/48) = log₁₂(1/12) = −1.','-1'],
+['log₆ 9 + log₆ 4 =',['2','log₆ 13','13','36'],'log₆ 36 = 2.','2'],
+['log 100 − log 2 − log 5 =',['1','2','log 93','0'],'log(100 / 10) = log 10 = 1.','1'],
+['−log₄ 16 + 2 log₄ 4 =',['0','4','−2','1'],'−2 + 2 = 0.','0'],
+['3^(2 · log₃ 5) =',['25','10','5','15'],'3^(log₃ 25) = 25.','25','S'],
+['log₂ 40 − log₂ 5 =',['3','35','log₂ 35','8'],'log₂ 8 = 3.','3'],
+['2 log₃ 3 + log₃ 9 =',['4','3','log₃ 15','2'],'2 · 1 + 2 = 4.','4'],
+['log₃ 54 − log₃ 2 =',['3','log₃ 52','27','2'],'log₃ 27 = 3.','3'],
+['½ · log 100 =',['1','50','2','log 50'],'½ · 2 = 1.','1'],
+['"log(p + q) = log p + log q." Juist of fout?',['Fout: de regel geldt voor log(p · q)','Juist','Juist voor positieve p en q','Juist in grondtal 10'],'Voor een som bestaat er geen rekenregel.','fout|nee','S'],
+['ln e^(2x) = 3. Hoeveel is x?',['3/2','3','6','2/3'],'2x = 3.','3/2|1,5'],
+['2ˣ = 120. Hoeveel is x (met ICT)?',['≈ 6,91','≈ 60','≈ 7,91','≈ 5,91'],'x = log₂ 120 ≈ 6,907.','6,91|6,907|6,9'],
+['Na hoeveel jaar verdubbelt een kapitaal bij 2 % continu samengestelde intrest?',['≈ 34,7 jaar','≈ 50 jaar','≈ 20 jaar','≈ 3,5 jaar'],'2 = e^(0,02t) ⇔ t = ln 2 / 0,02.','34,7|35'],
+['Schaal van Richter: 1 magnitude meer betekent een amplitude die … keer groter is.',['10','2','100','e'],'M = log(A / A₀).','10|tien'],
+['2 magnitudes meer op de schaal van Richter: hoeveel keer groter is de amplitude?',['100','20','2','10'],'10² = 100.','100|honderd','S'],
+['Orde van grootte van 0,006 m (een mug)?',['−2','−3','6','0'],'log 0,006 ≈ −2,2 → −2.','-2','S'],
+['Orde van grootte van 12 756 000 m (de aarde)?',['7','8','12','6'],'log 12 756 000 ≈ 7,1.','7'],
+['Op een logaritmische schaal is de afstand van 1 tot 10 even groot als …',['van 10 tot 100','van 10 tot 20','van 1 tot 2','van 100 tot 110'],'Elke stap is een vertienvoudiging.','','',1],
+['Kan je 0 of negatieve getallen op een logaritmische schaal zetten?',['Nee','Ja','Enkel 0','Enkel −1'],'De logaritme ervan bestaat niet.','nee'],
+['Welke rekenregel van machten gebruik je in het bewijs van de quotiëntregel?',['aˣ / aʸ = a^(x − y)','aˣ · aʸ = a^(x · y)','(aˣ)ʸ = a^(x + y)','aˣ / aʸ = a^(x / y)'],'Delen = exponenten aftrekken.','','',1],
+['Wat is de formule voor continu samengestelde intrest?',['k = k₀ · e^(i·t)','k = k₀ + i · t','k = k₀ · (1 + i)','k = e^(k₀ · t)'],'Met e ≈ 2,718.','','',1],
+['Schrijf als één logaritme: log 3 + log 7',['log 21','log 10','log 3 · log 7','log 37'],'Productregel.','#log21'],
+['Schrijf als één logaritme: 2 · log₅ 11',['log₅ 121','log₅ 22','log₁₀ 11','2log₅ 11²'],'Machtsregel.','#log5121']],
+hq:[
+['log(100 · ∛10 / √1000) =',['5/6','3/2','1','5/2'],'2 + ⅓ − 3/2 = 5/6.','5/6'],
+['Toon aan dat log₃(1/9) = 2 − log₃ 81. Welke eerste stap?',['2 = log₃ 9, dus log₃ 9 − log₃ 81','2 = log₃ 6','log₃ 81 = 2','2 = log 100'],'Schrijf het getal als logaritme met hetzelfde grondtal.','','',1],
+['Twee aardbevingen: magnitude 5,4 en 6,6. Hoeveel keer groter is de amplitude ongeveer?',['16','1,2','12','120'],'10^1,2 ≈ 15,8.','16|15,8'],
+['log₂ 256 − 2 log₂ 4 =',['4','6','2','8'],'8 − 4 = 4.','4'],
+['ln e⁵ − ln e² =',['3','7','e³','5/2'],'5 − 2 = 3.','3'],
+['3 (log₂ 5 − log₂ 3) =',['log₂ (125/27)','log₂ (15/9)','3 log₂ 2','log₂ (5/27)'],'3 · log₂(5/3) = log₂ (5/3)³.','','',1],
+['Bij 3 % continu samengestelde intrest: na hoeveel jaar is het kapitaal verdubbeld?',['≈ 23,1 jaar','≈ 33,3 jaar','≈ 6,9 jaar','≈ 30 jaar'],'t = ln 2 / 0,03.','23,1|23'],
+['log 5 + log 20 − log 4 =',['log 25','2','log 21','100'],'log(5 · 20 / 4) = log 25.','#log25']]},
+{id:'mboss',icon:'crown',t:'Synthese: alles door elkaar',s:'Alle onderdelen',boss:true,qs:[
+['s(t) = −6t² + 72t. Ogenblikkelijke snelheid na 3 u?',['36 km/h','48 km/h','162 km/h','54 km/h'],'s′(t) = −12t + 72.','36'],
+['f(x) = −x³ + 3x² + 9x − 2. Buigpunt?',['(1, 9)','(3, 25)','(−1, −7)','(2, 9)'],'D²f = −6x + 6.','>1;9'],
+['lim (x² − 4)(3 − x) voor x → −∞',['+∞','−∞','−12','0'],'−x³ met x → −∞.','+∞|plus oneindig','S'],
+['log₂ 12 − log₂ 3 =',['2','log₂ 9','4','3'],'log₂ 4 = 2.','2'],
+['Raaklijn aan f(x) = x³ − 2x² + 4 in x = 2?',['y = 4x − 4','y = 4x + 4','y = 8x − 12','y = 4x'],'m = 4, punt (2, 4).','#y=4x-4'],
+['Gemiddelde verandering van f(x) = x³ op [0, 2]?',['4','8','12','6'],'8 / 2 = 4.','4','S'],
+['D((2x⁴ − 6x + 3) / x²) =',['4x + 6/x² − 6/x³','4x − 6/x² + 6/x³','4x + 6/x² + 6/x³','(8x³ − 6) / (2x)'],'Splits per term.','','',1],
+['Links en rechts in x = 3 nadert f naar 2, maar f(3) = 4. Wat is de limiet in 3?',['2','4','Bestaat niet','3'],'Limiet ≠ functiewaarde.','2','S'],
+['2ˣ = 32. Hoeveel is x?',['5','16','4','6'],'2⁵ = 32.','5'],
+['f(x) = x³ − 3x² − 9x + 5. Waar heeft f een maximum?',['In x = −1','In x = 3','In x = 1','Nergens'],'Df wisselt van + naar − in −1.','-1']]},
+{id:'thijssen',dimi:true,boss:true,t:'Eindbaas: Thijssen',s:'Examengraad · zelf invullen',
+ fb:{n:'Mevr. Thijssen',intro:'Welkom op mijn examen! Geen keuzes, gewoon zelf invullen. Tussenstappen in je hoofd, antwoord op je blad.',
+  hit:['Correct, dat levert punten op!','Netjes afgeleid!','Die limiet zit goed.','Mooi, dat is een buigpunt in je carrière!','Juist, je kent je rekenregels.'],
+  miss:['Fout: dat nadert nul punten.','Nog eens nakijken, je tekenregel!','Afgeleid? Focus!','Tussenstappen vergeten?','Daar zit een asymptoot in je redenering.'],
+  pic:cls=>calcSvg(cls)},qs:[
+['Bereken: lim (x³ − 4x + 1) voor x → 2',['1'],'8 − 8 + 1 = 1.','1'],
+['Bereken: lim (−2x² + 5 − 3x³) voor x → +∞',['−∞'],'lim(−3x³) = −∞.','-∞|min oneindig'],
+['f(x) = x³ + 3x. Bereken f′(2).',['15'],'3 · 4 + 3.','15'],
+['Gemiddelde verandering van f(x) = x² op [1, 4]?',['5'],'(16 − 1) / 3 = 5.','5'],
+['s(t) = −8t² + 96t. Ogenblikkelijke snelheid na 2 uur (in km/h)?',['64'],'s′(2) = −32 + 96.','64'],
+['Hoe heet een punt waar de grafiek van kromming verandert?',['Buigpunt'],'D²f wisselt van teken.','buigpunt'],
+['Wat is de meetkundige betekenis van f′(a)?',['De rico van de raaklijn in (a, f(a))'],'Ogenblikkelijke verandering.','raaklijn'],
+['Wat is de meetkundige betekenis van de gemiddelde verandering op [a, b]?',['De rico van de koorde (snijlijn)'],'Door (a, f(a)) en (b, f(b)).','koorde|snijlijn'],
+['log₂ 64 =',['6'],'2⁶ = 64.','6'],
+['log 0,001 =',['−3'],'10⁻³.','-3'],
+['ln e⁴ =',['4'],'ln eʳ = r.','4'],
+['log₃ 54 − log₃ 2 =',['3'],'log₃ 27.','3'],
+['3^(2 · log₃ 5) =',['25'],'3^(log₃ 25).','25'],
+['Welk grondtal hebben Briggse logaritmen?',['10'],'log = log₁₀.','10'],
+['Geeft een nulwaarde van Df altijd een extremum? (ja/nee)',['Nee'],'Df moet van teken wisselen.','nee'],
+['f(x) = x³ − 6x² + 9x + 2. Wat is de x-coördinaat van het buigpunt?',['2'],'D²f = 6x − 12.','2'],
+['Hoeveel extrema heeft f(x) = x⁴ − 2x²?',['3'],'Twee minima en één maximum.','3|drie'],
+['D(√4) =',['0'],'Een constante.','0'],
+['Bereken: lim (2x − 1)(4 − 3x²)(3x + 5) voor x → −∞',['−∞'],'−18x⁴.','-∞|min oneindig'],
+['log₄ 2 =',['1/2'],'√4 = 2.','1/2|0,5'],
+['Raaklijn aan f(x) = x⁴ − 2x² + 3 in x = 1: wat is de rico?',['0'],'f′(1) = 4 − 4 = 0.','0'],
+['ln e^(2x) = 3. Hoeveel is x?',['3/2'],'2x = 3.','3/2|1,5'],
+['Linker- en rechterlimiet in a zijn 3, f(a) = 7. Wat is de limiet in a?',['3'],'Limiet ≠ functiewaarde.','3'],
+['f(x) = x² − 4x + 1. Wat is de y-coördinaat van het minimum?',['−3'],'f(2) = 4 − 8 + 1.','-3']]}];
+MLEVELS.forEach(l=>[...l.qs,...(l.hq||[])].forEach(q=>{if(q[3]&&/^[-−0-9,./|]+$/.test(q[3]))q[3]='#'+q[3]}));
+const MCARDS=[['Limiet in a','Bestaat als linker- en rechterlimiet gelijk zijn'],['Limiet ≠ functiewaarde','Open bolletje = limiet, vol bolletje = f(a)'],['Verticale asymptoot','Oneindige limiet in een punt: x = a'],['Horizontale asymptoot','Eindige limiet in ±∞: y = b'],['Willekeurig groot / klein','+∞ / −∞'],['Limiet veelterm in a','Gewoon invullen'],['Limiet veelterm in ±∞','Enkel de hoogstegraadsterm'],['Gemiddelde verandering','(f(b) − f(a)) / (b − a) = rico koorde'],['Ogenblikkelijke verandering','f′(a) = rico raaklijn'],['Raaklijn','y − f(a) = f′(a)(x − a)'],['Machtsregel','D(xⁿ) = n · xⁿ⁻¹'],['D(constante)','0, ook √4 en π'],['Wortel als macht','ⁿ√(xᵐ) = x^(m/n)'],['1/xⁿ als macht','x⁻ⁿ'],['Df > 0 / Df < 0','f stijgt / f daalt'],['D²f > 0 / D²f < 0','convex (∪) / concaaf (∩)'],['Extremum','Df wisselt van teken'],['Buigpunt','D²f wisselt van teken'],['logₐ b = r','⇔ aʳ = b'],['Briggse logaritme','Grondtal 10: log'],['ln','Grondtal e ≈ 2,718'],['Productregel log','log(pq) = log p + log q'],['Quotiëntregel log','log(p/q) = log p − log q'],['Machtsregel log','log pʳ = r · log p'],['a^(logₐ b)','= b'],['Richter','M = log(A / A₀): +1 = 10× groter'],['Continu samengestelde intrest','k = k₀ · e^(it)']];
 const DIMI_HIT=['Oei, die zat juist...','Hmm, jij hebt gestudeerd!','Niet slecht, niet slecht.','Dat had ik niet verwacht!','Au! Die rekensom klopte.'];
 const DIMI_MISS=['Haha, terug naar de cursus!','Dat streep ik aan in het rood!','Lees de vraag nog eens goed, hè.','Staat gewoon in de samenvatting!','Bijna... maar bijna is niet juist.'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1557,10 +1853,11 @@ function hasWord(t,tk,w){
   const rv=Object.entries(RIVAL).filter(([s])=>w.startsWith(s)).flatMap(([,v])=>v);
   return tk.some(x=>!rv.some(r=>x.startsWith(r))&&(lev(x,w)<=d||lev(x.slice(0,w.length),w)<=d||(x.length>=w.length-1&&lev(x.slice(0,w.length+1),w)<=d)));
 }
-const RIVAL={codominant:['dominant'],genotyp:['fenotyp','karyotyp'],fenotyp:['genotyp','karyotyp'],haplo:['diplo'],diplo:['haplo'],homozyg:['heterozyg'],heterozyg:['homozyg'],mitose:['meiose'],meiose:['mitose'],circulair:['lineair'],lineair:['circulair'],nature:['nurture'],nurture:['nature'],upcycl:['downcycl','recycl'],downcycl:['upcycl','recycl'],thermoplast:['thermohard'],thermohard:['thermoplast'],zelfbestuiv:['kruisbestuiv'],kruisbestuiv:['zelfbestuiv'],polyetheen:['polypropeen'],polypropeen:['polyetheen'],demograf:['geograf'],geograf:['demograf'],kwantit:['kwalit'],kwalit:['kwantit'],verhog:['verlag'],verlag:['verhog'],extra:['intra'],intra:['extra'],devalu:['revalu'],revalu:['devalu'],appreci:['depreci'],depreci:['appreci'],import:['export'],export:['import'],primair:['secundair'],secundair:['primair'],verwerv:['lever'],lever:['verwerv'],tarifair:['niet'],stijg:['daal'],daal:['stijg']};
+const RIVAL={convex:['concaaf'],concaaf:['convex'],maximum:['minimum'],minimum:['maximum'],linker:['rechter'],rechter:['linker'],horizonta:['vertica'],vertica:['horizonta'],codominant:['dominant'],genotyp:['fenotyp','karyotyp'],fenotyp:['genotyp','karyotyp'],haplo:['diplo'],diplo:['haplo'],homozyg:['heterozyg'],heterozyg:['homozyg'],mitose:['meiose'],meiose:['mitose'],circulair:['lineair'],lineair:['circulair'],nature:['nurture'],nurture:['nature'],upcycl:['downcycl','recycl'],downcycl:['upcycl','recycl'],thermoplast:['thermohard'],thermohard:['thermoplast'],zelfbestuiv:['kruisbestuiv'],kruisbestuiv:['zelfbestuiv'],polyetheen:['polypropeen'],polypropeen:['polyetheen'],demograf:['geograf'],geograf:['demograf'],kwantit:['kwalit'],kwalit:['kwantit'],verhog:['verlag'],verlag:['verhog'],extra:['intra'],intra:['extra'],devalu:['revalu'],revalu:['devalu'],appreci:['depreci'],depreci:['appreci'],import:['export'],export:['import'],primair:['secundair'],secundair:['primair'],verwerv:['lever'],lever:['verwerv'],tarifair:['niet'],stijg:['daal'],daal:['stijg']};
 const NEG=/\b(niet|geen|nooit)\b/;
 /* lijkt het antwoord genoeg op het juiste om het zelf goed te mogen keuren? */
 function near(ans,k,model){
+  if(k&&k[0]==='#'){const a=mcmp(ans);return !!a&&k.slice(1).split('|').some(x=>{const m=mcmp(x);return m.length>3&&lev(m,a)<=2})}
   const t=' '+prep(ans),tk=toks(t);if(tk.join('').length<2)return false;
   const loose=w=>{w=prep(w);if(!w||/\d/.test(w))return false;return w.split(' ').every(x=>x.length<3||tk.some(y=>y.length>=3&&lev(y.slice(0,x.length+1),x)<=Math.max(1,Math.floor(x.length*.34))))};
   const gs=k.replace(/^>/,'').split(';');
@@ -1569,7 +1866,9 @@ function near(ans,k,model){
   if(model){const mt=toks(prep(model)).filter(x=>x.length>=3&&!STOP.has(x));if(mt.length&&mt.filter(x=>hasWord(t,tk,x)||loose(x)).length/mt.length>=.4)return true}
   return false;
 }
+const mcmp=s=>norm(String(s)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[′’`]/g,"'").replace(/[\s^*·()]/g,'').replace(/,/g,'.').replace(/^[≈~]/,'').replace(/(km\/h|km|m\/s|jaar|uur)$/,'').replace(/^(y|f'?x|df|t↔y|inx|x|t)=/,'').replace(/^d.*?=/,'');
 function match(ans,k,model){
+  if(k&&k[0]==='#'){const a=mcmp(ans);return !!a&&k.slice(1).split('|').some(x=>mcmp(x)===a)}
   const t=' '+prep(ans);if(!t.trim())return false;const tk=toks(t);
   const neg=NEG.test(t)&&!NEG.test(norm(k))&&!NEG.test(norm(model||''));
   if(neg)return false;
@@ -1600,15 +1899,18 @@ function showMap(){
 let G=null;
 function pickQs(level){
   const n=level.boss&&!level.dimi?8:10;
-  const H=!level.dimi&&level.hq&&(save.diff==='hard'||save.diff==='imp')?level.hq:[];
-  if(!H.length)return shuffle(level.qs).slice(0,n);
+  const ty=level.dimi||save.diff==='imp',ok=q=>!(ty&&q[5]===1);
+  const H=(!level.dimi&&level.hq&&(save.diff==='hard'||save.diff==='imp')?level.hq:[]).filter(ok);
+  const Q=level.qs.filter(ok);
+  if(!H.length)return shuffle(Q).slice(0,n);
   const nh=Math.min(H.length,save.diff==='imp'?6:4);
-  return shuffle([...shuffle(H).slice(0,nh),...shuffle(level.qs).slice(0,n-nh)]);
+  return shuffle([...shuffle(H).slice(0,nh),...shuffle(Q).slice(0,n-nh)]);
 }
 /* tijd per vraag: langere vragen, antwoorden en berekeningen krijgen meer tijd */
 function qTime(q,opts){
   const w=q[0].trim().split(/\s+/).length;
-  const calc=/\d/.test(q[0])&&/bereken|hoeveel|saldo|koers|kans|procent|%/i.test(q[0]);
+  const calc=CURSUBJ==='wis'?/\d/.test(q[0]):/\d/.test(q[0])&&/bereken|hoeveel|saldo|koers|kans|procent|%/i.test(q[0]);
+  if(CURSUBJ==='wis'&&calc)return G.D.typed?(G.level.dimi?40:45):35;
   if(G.D.typed){const a=q[1][0].replace(/\s*\([^)]*\)/g,'');let s=8+w*.3+Math.min(a.length,45)*.55+(calc?18:0);if(G.level.dimi)s*=.85;return Math.round(Math.min(60,Math.max(15,s)))}
   const ow=opts.reduce((s,o)=>s+o.t.split(/\s+/).length,0);
   return Math.round(Math.min(40,Math.max(10,5+(w+ow)*.4+(calc?12:0))));
@@ -1620,7 +1922,7 @@ function start(level){
 }
 function ask(){
   stopT();const q=G.qs[G.i];
-  const mc=G.D.typed?q[1]:mcText(q);
+  const mc=G.D.typed||CURSUBJ==='wis'?q[1]:mcText(q);
   let wrong=G.D.typed?[]:shuffle(mc.slice(1)).slice(0,G.D.opts-1);
   const opts=shuffle([{t:mc[0],ok:true},...wrong.map(t=>({t,ok:false}))]);
   view.innerHTML=`<div class="play pop">
@@ -1847,6 +2149,7 @@ const HAIRKEYS=Object.keys(HAIR);const OLDHS=['kort','stekels','lang','krul','st
 const eye=(x,y)=>`<rect x="${x}" y="${y}" width="3.5" height="4" rx="1" fill="#1a1a1a"/><rect x="${x+.5}" y="${y+.5}" width="1.3" height="1.3" fill="#fff"/>`;
 const legs=(xs,y,c,h=6)=>xs.map(x=>`<rect x="${x}" y="${y}" width="5" height="${h}" fill="${c}"/>`).join('');
 const PETS={none:'',
+calcpet:()=>`<g transform="translate(12 186)"><rect x="0" y="0" width="26" height="32" rx="5" fill="#0f5a57"/><rect x="3" y="3" width="20" height="10" rx="2" fill="#c9f0dc"/><circle cx="9" cy="8" r="1.6" fill="#0f5a57"/><circle cx="17" cy="8" r="1.6" fill="#0f5a57"/><path d="M10 11q3 2 6 0" fill="none" stroke="#0f5a57" stroke-width="1.2"/><g fill="#e9fff9"><rect x="3" y="16" width="5" height="4" rx="1"/><rect x="10.5" y="16" width="5" height="4" rx="1"/><rect x="18" y="16" width="5" height="4" rx="1"/><rect x="3" y="23" width="5" height="4" rx="1"/><rect x="10.5" y="23" width="5" height="4" rx="1"/><rect x="18" y="23" width="5" height="4" fill="#ff6b4a" rx="1"/></g></g>`,
 handje:()=>`<g transform="translate(10 182) scale(.3)"><g fill="#9a5a1c" stroke="#9a5a1c" stroke-width="8" stroke-linejoin="round">${HANDP}</g><g fill="#e3a24c">${HANDP}</g><g transform="rotate(-8 60 64)"><circle cx="53" cy="70" r="4.5" fill="#3a2410"/><circle cx="71" cy="70" r="4.5" fill="#3a2410"/><path d="M53 80q9 7 18 0" fill="none" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/><ellipse cx="62" cy="92" rx="9" ry="5" fill="#f7e3b5"/></g></g>`,
 panpet:()=>`<rect x="40" y="204" width="22" height="5" rx="2.5" transform="rotate(20 40 204)" fill="#7a5208"/><ellipse cx="28" cy="205" rx="17" ry="14" fill="#2e3136"/><ellipse cx="28" cy="204" rx="13.5" ry="11" fill="#4a4f57"/><g fill="none" stroke="#111" stroke-width="1.4"><rect x="18" y="199" width="8" height="6" rx="2.5"/><rect x="30" y="199" width="8" height="6" rx="2.5"/><path d="M26 202h4"/></g><circle cx="22" cy="202" r="1.4" fill="#111"/><circle cx="34" cy="202" r="1.4" fill="#111"/><path d="M23 208q5 4 10 0" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/><path d="M18 198a12 10 0 0110-5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".3"/>`,
 dog:()=>`<path d="M14 196q-8-6-4-14" fill="none" stroke="#a86d34" stroke-width="4" stroke-linecap="round"/>`+legs([18,25,36,43],208,'#a86d34',8)+box(14,194,34,16,'#c98a4e',8,5)+`<rect x="20" y="196" width="12" height="8" fill="#fff" opacity=".25"/>`+box(38,178,20,18,'#c98a4e',7,4)+box(37,176,6,12,'#7a4e22',3,2)+box(52,176,6,12,'#7a4e22',3,2)+eye(42,184)+eye(51,184)+`<rect x="45" y="190" width="7" height="5" rx="2" fill="#2a1a10"/><rect x="47" y="195" width="4" height="5" rx="2" fill="#ff6b8a"/><rect x="38" y="194" width="20" height="3" fill="#e0473a"/><circle cx="48" cy="199" r="2" fill="#f2b632"/>`,
@@ -1859,9 +2162,9 @@ goldpig:()=>legs([18,25,36,43],210,'#c98a12',6)+box(14,194,34,18,'#f2b632',8,5)+
 parrot:()=>`<g transform="translate(118,-104)"><path d="M24 210l-4 14 4-2 3 4 1-14z" fill="#2bb3a3"/>`+box(20,190,14,22,'#e0473a',6,4)+`<path d="M22 196h8v12h-8z" fill="#2b6fd6"/><path d="M24 199h5M24 203h5" stroke="#1a4fa0" stroke-width="1"/>`+box(22,180,13,12,'#e0473a',5,3)+eye(28,184)+`<path d="M35 185l6 2-6 4z" fill="#f2b632"/><path d="M35 189l4 1-4 2z" fill="#c98a12"/><path d="M23 180l2-6 3 6z" fill="#f2b632"/></g>`,
 dragon:()=>`<path d="M12 206l-8-4 4 8-6 2 10 2" fill="#2f9e5a"/><path d="M22 194l-10-16 16 10zM34 192l2-18 8 16z" fill="#7fd4a0"/>`+legs([18,26,34,41],208,'#237a45',8)+box(14,192,32,18,'#2f9e5a',8,5)+`<rect x="18" y="200" width="20" height="8" fill="#a8e6b8"/><path d="M18 192l3-5 3 5zM26 192l3-5 3 5zM34 192l3-5 3 5z" fill="#f2b632"/>`+box(38,178,20,16,'#2f9e5a',7,4)+`<path d="M40 178l1-7 4 7zM52 178l2-7 2 7z" fill="#f2d21b"/>`+eye(42,183)+eye(51,183)+`<circle cx="49" cy="190" r="1" fill="#1a1a1a"/><circle cx="54" cy="190" r="1" fill="#1a1a1a"/><path d="M58 188q6-3 10 2q-6-1-10 2z" fill="#ff6b4a" opacity=".85"/>`,
 unicorn:()=>legs([16,23,36,43],206,'#e6e2f0',12)+box(12,190,36,16,'#fbfaff',8,5)+`<path d="M12 194q-8 4-6 14" fill="none" stroke="#ff8fb1" stroke-width="4" stroke-linecap="round"/><path d="M11 196q-6 6-3 12" fill="none" stroke="#8f7aa8" stroke-width="2.5" stroke-linecap="round"/>`+box(40,170,16,22,'#fbfaff',6,4)+`<rect x="37" y="170" width="4" height="7" fill="#ff8fb1"/><rect x="37" y="177" width="4" height="7" fill="#f2b632"/><rect x="37" y="184" width="4" height="7" fill="#2bb3a3"/><rect x="37" y="191" width="4" height="4" fill="#8f7aa8"/><path d="M46 170l3-14 3 14z" fill="#f2b632"/><path d="M47 166l4-2M47.5 162l3-1.5" stroke="#c98a12" stroke-width="1"/>`+eye(48,176)+`<rect x="49" y="186" width="7" height="5" rx="2" fill="#ffd1dc"/><path d="M43 172l2-5 3 5z" fill="#fbfaff"/>`};
-const SUBJECTS=[{id:'eco',n:'Economie',d:'Internationale handel · H1–H5 · Dimi als eindbaas',icon:'coins',sub:'Economie · Internationale handel · 6BO'},{id:'ond',n:'Ondernemen',d:'Ondernemingsconcept · opstart · marktonderzoek · marketing · Pannemans als eindbaas',icon:'temple',sub:'Ondernemen · Lift · 6BO'},{id:'wet',n:'Natuur\u00ADwetenschappen',d:'Erfelijkheid · Mendel · mutaties · duurzame chemie · kunststoffen · D’Anvers als eindbaas',icon:'dna',sub:'Natuurwetenschappen · 6BO'}];
-const curLv=()=>({ond:OLEVELS,wet:WLEVELS})[CURSUBJ]||LEVELS;const curCards=()=>({ond:OCARDS,wet:WCARDS})[CURSUBJ]||CARDS;
-const BOSSPET={pannemans:['panpet','Pannetje'],danvers:['handje','Handje']};
+const SUBJECTS=[{id:'eco',n:'Economie',d:'Internationale handel · H1–H5 · Dimi als eindbaas',icon:'coins',sub:'Economie · Internationale handel · 6BO'},{id:'ond',n:'Ondernemen',d:'Ondernemingsconcept · opstart · marktonderzoek · marketing · Pannemans als eindbaas',icon:'temple',sub:'Ondernemen · Lift · 6BO'},{id:'wet',n:'Natuur\u00ADwetenschappen',d:'Erfelijkheid · Mendel · mutaties · duurzame chemie · kunststoffen · D’Anvers als eindbaas',icon:'dna',sub:'Natuurwetenschappen · 6BO'},{id:'wis',n:'Wiskunde',d:'Limieten · afgeleiden · verloop van functies · logaritmen · Thijssen als eindbaas',icon:'graph',sub:'Wiskunde · Analyse · 6BO'}];
+const curLv=()=>({ond:OLEVELS,wet:WLEVELS,wis:MLEVELS})[CURSUBJ]||LEVELS;const curCards=()=>({ond:OCARDS,wet:WCARDS,wis:MCARDS})[CURSUBJ]||CARDS;
+const BOSSPET={pannemans:['panpet','Pannetje'],danvers:['handje','Handje'],thijssen:['calcpet','Rekenmachientje']};
 const fbName=l=>l.fb?l.fb.n:'Dimi';const fbPic=(l,c)=>l.fb?l.fb.pic(c):dimiImg(c);
 let CURSUBJ='eco';
 const subjXP=(p,sid)=>sid==='total'?(p.xp||0):((p.sxp&&p.sxp[sid])||0);
@@ -1916,7 +2219,7 @@ const SHOP=[
 ['shoes','sneakers','Witte sneakers',0],['shoes','canvas','Rode gympen',40],['shoes','boots','Bottines',80],['shoes','hightops','Hightops',120],['shoes','neon','Neonsneakers',160],['shoes','dress','Nette schoenen',180],['shoes','goldshoes','Gouden sneakers',300],['shoes','runner','Retro runners',220],['shoes','army','Legertrainers',260],['shoes','chunky','Gewatteerde sneakers',320],['shoes','vintage','Vintage bliksemsneakers',380],['shoes','ballerinas','Ballerina\'s',50,'v'],['shoes','platform','Plateausneakers',100,'v'],['shoes','heels','Rode hakken',150,'v'],['shoes','highboots','Hoge laarzen',190,'v'],
 ['hat','none','Geen hoed',0],['hat','cap','Pet',40],['hat','beanie','Muts',60],['hat','top','Hoge hoed',150],['hat','crown','Kroon',300],['hat','bow','Strik',40,'v'],['hat','sunhat','Zonnehoed',110,'v'],['hat','tiara','Diadeem',250,'v'],
 ['acc','none','Niets',0],['acc','glasses','Bril',30],['acc','sun','Zonnebril',70],['acc','bag','Geldzak',90],['acc','case','Aktetas',120],['acc','earrings','Oorbellen',50,'v'],['acc','necklace','Hartjesketting',80,'v'],['acc','purse','Handtasje',110,'v'],
-['pet','none','Geen huisdier',0],['pet','hamster','Hamster',60],['pet','cat','Kat',100],['pet','dog','Hond',120],['pet','bunny','Konijn',120],['pet','parrot','Papegaai',160],['pet','penguin','Pinguïn',180],['pet','pig','Spaarvarken',200],['pet','dragon','Draakje',350],['pet','unicorn','Eenhoorn',400],['pet','goldpig','Gouden spaarvarken',500],['pet','panpet','Pannetje',-2],['pet','handje','Antwerps handje',-3],
+['pet','none','Geen huisdier',0],['pet','hamster','Hamster',60],['pet','cat','Kat',100],['pet','dog','Hond',120],['pet','bunny','Konijn',120],['pet','parrot','Papegaai',160],['pet','penguin','Pinguïn',180],['pet','pig','Spaarvarken',200],['pet','dragon','Draakje',350],['pet','unicorn','Eenhoorn',400],['pet','goldpig','Gouden spaarvarken',500],['pet','panpet','Pannetje',-2],['pet','handje','Antwerps handje',-3],['pet','calcpet','Rekenmachientje',-4],
 ['bg','sea','Zee',0],['bg','klas','Klaslokaal',100],['bg','haven','Haven van Antwerpen',80],['bg','beurs','Beursvloer',120],['bg','stars','Sterrennacht',180],['bg','gold','Goudkluis',350]];
 let slot='top',shopMsg='';
 const owns=(s,v,p)=>p===0||save.owned.includes(s+':'+v);
@@ -1934,7 +2237,7 @@ function showChar(){
    <div class="tabs slots" role="group" aria-label="Winkel">${SLOTS.map(s=>`<button class="tab" data-slot="${s[0]}" aria-pressed="${s[0]===slot}">${s[1]}</button>`).join('')}</div>
    <div class="shop">${items.map(([s,v,n,p])=>{const own=owns(s,v,p),on=save.eq[s]===v,prev=Object.assign({},save.eq,{[s]:v});
      return `<div class="item${on?' on':''}"><div class="mini">${avatar(prev)}</div><h3>${n}</h3>
-     <button class="ibtn${own||p<0?'':' buy'}" data-s="${s}" data-v="${v}" data-p="${p}" ${on||(!own&&(p<0||save.coins<p))?'disabled':''}>${on?'Draag je nu':own?'Aantrekken':p<0?(p===-2?'Versla Pannemans':p===-3?'Versla D’Anvers':'Versla Dimi'):coinIc+' '+p+' kopen'}</button></div>`}).join('')}</div>`;
+     <button class="ibtn${own||p<0?'':' buy'}" data-s="${s}" data-v="${v}" data-p="${p}" ${on||(!own&&(p<0||save.coins<p))?'disabled':''}>${on?'Draag je nu':own?'Aantrekken':p<0?(p===-2?'Versla Pannemans':p===-3?'Versla D’Anvers':p===-4?'Versla Thijssen':'Versla Dimi'):coinIc+' '+p+' kopen'}</button></div>`}).join('')}</div>`;
   document.getElementById('smsg').textContent=shopMsg;shopMsg='';
   view.querySelectorAll('.sk').forEach(b=>b.onclick=()=>{save.eq.skin=+b.dataset.s;store();hud();showChar()});
   view.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{save.eq.hair=+b.dataset.h;store();hud();showChar()});
